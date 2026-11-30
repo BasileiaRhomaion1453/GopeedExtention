@@ -1,0 +1,39 @@
+{
+  "name": "datanodes-resolver",
+  "author": "dsh",
+  "title": "落地页解析（DataNodes / FileKeeper）",
+  "description": "用 Gopeed 内置 WebView 走完网盘落地页流程（等待按钮、提交表单、跟随重定向），取出真实下载地址和 Cookie，交给 Gopeed 下载",
+  "version": "0.1.0",
+  "homepage": "https://gopeed.com",
+  "repository": {
+    "url": ""
+  },
+  "scripts": [
+    {
+      "event": "onResolve",
+      "match": {
+        "urls": [
+          "*://datanodes.to/*",
+          "*://filekeeper.net/*"
+        ]
+      },
+      "entry": "index.js"
+    }
+  ],
+  "settings": [
+    {
+      "name": "timeoutMs",
+      "title": "页面等待超时（毫秒）",
+      "description": "等待下载按钮可用、倒计时结束的最长时间",
+      "type": "number",
+      "value": 60000
+    },
+    {
+      "name": "headless",
+      "title": "无头模式",
+      "description": "关闭后会弹出浏览器窗口，方便观察解析过程",
+      "type": "boolean",
+      "value": true
+    }
+  ]
+}
